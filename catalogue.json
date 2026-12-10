@@ -1,7 +1,7 @@
 {
   "format": "chlorophylle-caisse/catalogue",
   "formatVersion": 1,
-  "version": 17,
+  "version": 18,
   "date": "2026-12-10",
   "soiree": "Alice 2026",
   "entrees": [
@@ -10,28 +10,28 @@
       "libelle": "Entrée",
       "prix": 15,
       "ordre": 1,
-      "actif": true
+      "actif": false
     },
     {
       "id": "vip",
       "libelle": "Table VIP",
       "prix": 300,
       "ordre": 2,
-      "actif": true
+      "actif": false
     },
     {
       "id": "entree1",
       "libelle": "Entrée invité/prévente ",
       "prix": 0,
       "ordre": 3,
-      "actif": true
+      "actif": false
     },
     {
       "id": "entree2",
       "libelle": "Table VIP invité",
       "prix": 0,
       "ordre": 4,
-      "actif": true
+      "actif": false
     }
   ],
   "tickets": {
