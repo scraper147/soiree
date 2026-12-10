@@ -1,7 +1,7 @@
 {
   "format": "chlorophylle-caisse/catalogue",
   "formatVersion": 1,
-  "version": 18,
+  "version": 19,
   "date": "2026-12-10",
   "soiree": "Alice 2026",
   "entrees": [
@@ -10,7 +10,7 @@
       "libelle": "Entrée",
       "prix": 15,
       "ordre": 1,
-      "actif": false
+      "actif": true
     },
     {
       "id": "vip",
