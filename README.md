@@ -81,7 +81,7 @@ Réglés dans l'**app Admin** (Chlorophylle Night › Offres, et › Paramètres
 - **Offres « X achetés, Y offerts »** (« 3 + 1 Jupiler ») : la commande ajoute toute seule une ligne orange « Jupiler × 1 — offerte (3 + 1 Jupiler) » à 0 case, avec les boissons qui valent le moins de cases. Si on retire une boisson et que le lot n'est plus complet, elle redevient payante.
 - Les dates d'une offre suivent la soirée (de midi à midi) ; les heures suivent l'horloge de la tablette, une plage peut passer minuit (22:00 → 03:00).
 - Sous le total « cases à barrer » : le nombre de cases offertes. L'historique montre le nom de l'offre sur chaque ligne.
-- **Raccourci** : un gros bouton « + Jupiler » au-dessus des catégories, toujours visible, qui ajoute 1 Jupiler comme sa tuile (offres comprises). Pas de raccourci réglé dans l'Admin → pas de bouton.
+- **Raccourci** : un bouton « + Jupiler » en dernier sur la ligne des catégories (sur téléphone, collé au bord droit de cette ligne), toujours visible, qui ajoute 1 Jupiler comme sa tuile (offres comprises). Pas de raccourci réglé dans l'Admin → pas de bouton.
 
 ## Envoi des ventes sur GitHub (dépôt privé `scraper147/ventes`)
 
@@ -111,9 +111,9 @@ Le catalogue (prix des entrées, prix de la case et nombre de cases par carte, b
 
 ## Mettre à jour l'app
 
-Remplacer les fichiers sur GitHub, **et augmenter le numéro de cache dans `sw.js`** (actuellement `PREFIX + 'v31'`) ainsi que `APP_VERSION` dans `index.html` (même numéro).
+Remplacer les fichiers sur GitHub, **et augmenter le numéro de cache dans `sw.js`** (actuellement `PREFIX + 'v32'`) ainsi que `APP_VERSION` dans `index.html` (même numéro).
 
-- Le numéro de version s'affiche en bas de l'accueil (« App v31 · … ») : c'est le moyen de vérifier qu'un appareil a bien la dernière version.
+- Le numéro de version s'affiche en bas de l'accueil (« App v32 · … ») : c'est le moyen de vérifier qu'un appareil a bien la dernière version.
 - GitHub Pages met 1 à 2 minutes à publier après le commit.
 - Depuis la v12, l'appareil prend la nouvelle version à l'ouverture de l'app avec réseau et se recharge tout seul (sur l'accueil, jamais pendant une vente).
 - Si un appareil reste sur une ancienne version : fermer complètement l'app (balayer dans les apps récentes), attendre une dizaine de minutes, la rouvrir avec réseau, puis la fermer et rouvrir encore une fois. **Ne jamais effacer les données de Chrome** pour forcer la mise à jour : les ventes de l'appareil seraient perdues.

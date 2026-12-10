@@ -91,10 +91,6 @@ s.was{color:var(--faint);font-weight:700;margin-right:2px}
 .ofx{color:var(--amber)}
 .line.offl{background:rgba(231,174,92,.08)}
 .line.offl .n{color:var(--amber)}
-.racrow{display:flex;flex-shrink:0}
-.rac{min-height:58px;min-width:240px;padding:0 22px;border:2px solid var(--acc);border-radius:14px;background:var(--surface2);color:var(--acc);font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.rac small{font-size:14px;color:var(--muted);font-weight:700}
-.phone .rac{width:100%;min-height:54px;font-size:18px}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--on-acc);background:var(--gold);border-radius:6px;padding:2px 6px;margin-top:4px}
 .bigtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bigt{min-height:150px;border:1px solid var(--line2);border-radius:18px;background:var(--surface2);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:18px 20px;text-align:left}
@@ -303,6 +299,32 @@ label.f input{height:52px;border:1px solid var(--line2);border-radius:10px;paddi
 .phone .btable{font-size:14px}.phone .btable th,.phone .btable td{padding:8px}
 .phone .hide-phone{display:none}
 .phone:not(.framed) #app{padding-top:env(safe-area-inset-top,0px)}
+/* ---------- v32 : caisse Boissons, boutons réduits de 20 % (catégories, boissons, menu) ---------- */
+.cats{gap:8px}
+.cat{height:38px;padding:0 16px;border-radius:10px;font-size:14px}
+.products{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:11px}
+.prod{min-height:94px;padding:10px 11px;border-radius:11px}
+.prod .m{font-size:14.5px}
+.prod .p{font-size:14.5px}
+.prod .p small{font-size:10.5px;margin-left:5px}
+.prod .tag,.prod .otag{font-size:9px;padding:2px 5px;margin-top:3px}
+.phone .cats{gap:6px}
+.phone .cat{height:34px;padding:0 11px;font-size:12px}
+.phone .products{gap:8px}
+.phone .prod{min-height:83px;padding:8px 10px}
+.phone .prod .m{font-size:13px}
+[data-caisse="boissons"] .header .iconbtn{width:38px;height:38px;border-radius:10px}
+[data-caisse="boissons"] .header .iconbtn svg{width:18px;height:18px}
+[data-caisse="boissons"] .mgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+[data-caisse="boissons"] .mtile{min-height:86px;padding:11px;gap:5px;border-radius:11px;font-size:13px}
+[data-caisse="boissons"] .mtile svg{width:21px;height:21px}
+[data-caisse="boissons"] .mt-s{font-size:10.5px}
+.phone [data-caisse="boissons"] .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* raccourci boisson : même hauteur qu'une catégorie, en dernier sur la ligne, couleur de la caisse */
+.cat.rac{border-color:var(--acc);color:var(--acc);background:var(--surface2);font-weight:800;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.cat.rac small{font-size:11px;color:var(--muted);font-weight:700}
+/* téléphone : la ligne des catégories défile ; le raccourci reste collé au bord droit, toujours visible */
+.phone .cat.rac{position:sticky;right:0;z-index:1;box-shadow:-10px 0 10px var(--bg)}
 </style>
 </head>
 <body>
@@ -319,7 +341,7 @@ var LOGO_S = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQ
 /* Catalogue intégré : utilisé tant que catalogue.json n'a pas pu être chargé (premier lancement sans réseau, aperçu). */
 var DEFAULT_CAT = {"format": "chlorophylle-caisse/catalogue", "formatVersion": 1, "version": 3, "date": "2026-10-30", "soiree": "Chlorophylle Night", "entrees": [{"id": "entree", "libelle": "Entrée", "prix": 15, "ordre": 1, "actif": true, "compte": "personne"}, {"id": "vip", "libelle": "Table VIP", "prix": 300, "ordre": 2, "actif": true, "compte": "table"}, {"id": "entree1", "libelle": "Entrée invité/prévente", "prix": 0, "ordre": 3, "actif": true, "compte": "personne"}, {"id": "entree2", "libelle": "Table VIP invité", "prix": 0, "ordre": 4, "actif": true, "compte": "table"}], "tickets": {"prixCase": 3, "casesParCarte": 18}, "prevente": {"modele": "^https://chlorophylle-night-by-xa\\.be/Chloropylle/admin/display_ev\\.php\\?q=([0-9a-fA-F]{32})&action=control$", "description": "QR officiels : https://chlorophylle-night-by-xa.be/Chloropylle/admin/display_ev.php?q=<32 caractères 0-9 a-f>&action=control (le groupe entre parenthèses est le code du billet)"}, "boissons": [{"id": "softs", "nom": "Softs", "ordre": 1, "produits": [{"id": "eau-plate", "libelle": "Eau plate", "format": "verre", "cases": 1, "ordre": 1, "actif": true}, {"id": "eau-petillante", "libelle": "Eau pétillante", "format": "verre", "cases": 1, "ordre": 2, "actif": true}, {"id": "coca", "libelle": "Coca-Cola", "format": "verre", "cases": 1, "ordre": 3, "actif": true}, {"id": "redbull", "libelle": "Red Bull", "format": "verre", "cases": 1, "ordre": 4, "actif": true}, {"id": "fanta", "libelle": "Fanta", "format": "verre", "cases": 1, "ordre": 5, "actif": true}, {"id": "sprite", "libelle": "Sprite", "format": "verre", "cases": 1, "ordre": 6, "actif": true}, {"id": "icetea", "libelle": "Ice Tea", "format": "verre", "cases": 1, "ordre": 7, "actif": true}], "actif": true}, {"id": "bieres", "nom": "Bières", "ordre": 2, "produits": [{"id": "jupiler", "libelle": "Jupiler", "format": "verre", "cases": 1, "ordre": 1, "actif": true}, {"id": "bertin-framboise", "libelle": "Bertinchamps Framboise 4,2 %", "format": "verre", "cases": 1, "ordre": 2, "actif": true}, {"id": "bertin-hiver", "libelle": "Bertinchamps Hiver 8 %", "format": "verre", "cases": 1, "ordre": 3, "actif": true}, {"id": "bertin-passion", "libelle": "Bertinchamps Passion 0 %", "format": "verre", "cases": 2, "ordre": 4, "actif": true}, {"id": "desperados", "libelle": "Desperados", "format": "verre", "cases": 2, "ordre": 5, "actif": true}], "actif": true}, {"id": "vins", "nom": "Vins", "ordre": 3, "produits": [{"id": "vin-rouge", "libelle": "Vin rouge", "format": "verre", "cases": 2, "ordre": 1, "actif": true}, {"id": "vin-blanc", "libelle": "Vin blanc", "format": "verre", "cases": 2, "ordre": 2, "actif": true}, {"id": "vin-rose", "libelle": "Vin rosé", "format": "verre", "cases": 2, "ordre": 3, "actif": true}, {"id": "vin-rouge-btl", "libelle": "Vin rouge", "format": "bouteille", "cases": 8, "ordre": 4, "actif": true}, {"id": "vin-blanc-btl", "libelle": "Vin blanc", "format": "bouteille", "cases": 8, "ordre": 5, "actif": true}, {"id": "vin-rose-btl", "libelle": "Vin rosé", "format": "bouteille", "cases": 8, "ordre": 6, "actif": true}], "actif": true}, {"id": "alcools", "nom": "Alcools", "ordre": 4, "produits": [{"id": "jack", "libelle": "Jack Daniel's", "format": "verre", "cases": 3, "ordre": 1, "actif": true}, {"id": "greygoose", "libelle": "Grey Goose", "format": "verre", "cases": 5, "ordre": 2, "actif": true}, {"id": "eristoff-rouge", "libelle": "Eristoff rouge", "format": "verre", "cases": 3, "ordre": 3, "actif": true}, {"id": "eristoff-blanc", "libelle": "Eristoff blanc", "format": "verre", "cases": 3, "ordre": 4, "actif": true}, {"id": "bacardi", "libelle": "Bacardi blanc", "format": "verre", "cases": 3, "ordre": 5, "actif": true}, {"id": "captain", "libelle": "Captain Morgan", "format": "verre", "cases": 3, "ordre": 6, "actif": true}, {"id": "bombay", "libelle": "Bombay Sapphire", "format": "verre", "cases": 3, "ordre": 7, "actif": true}], "actif": true}, {"id": "bouteilles", "nom": "Bouteilles", "ordre": 5, "produits": [{"id": "jack-btl", "libelle": "Jack Daniel's", "format": "bouteille", "cases": 36, "ordre": 1, "actif": true}, {"id": "greygoose-btl", "libelle": "Grey Goose", "format": "bouteille", "cases": 51, "ordre": 2, "actif": true}, {"id": "eristoff-rouge-btl", "libelle": "Eristoff rouge", "format": "bouteille", "cases": 36, "ordre": 3, "actif": true}, {"id": "eristoff-blanc-btl", "libelle": "Eristoff blanc", "format": "bouteille", "cases": 36, "ordre": 4, "actif": true}, {"id": "bacardi-btl", "libelle": "Bacardi blanc", "format": "bouteille", "cases": 36, "ordre": 5, "actif": true}, {"id": "captain-btl", "libelle": "Captain Morgan", "format": "bouteille", "cases": 36, "ordre": 6, "actif": true}, {"id": "bombay-btl", "libelle": "Bombay Sapphire", "format": "bouteille", "cases": 36, "ordre": 7, "actif": true}], "actif": true}, {"id": "cocktails", "nom": "Cocktails", "ordre": 6, "produits": [{"id": "chloro", "libelle": "Chlorophylle Night", "format": "verre", "cases": 3, "ordre": 1, "actif": true}, {"id": "aperol", "libelle": "Apérol Spritz", "format": "verre", "cases": 3, "ordre": 2, "actif": true}, {"id": "stgermain", "libelle": "St-Germain Spritz", "format": "verre", "cases": 3, "ordre": 3, "actif": true}], "actif": true}, {"id": "bulles", "nom": "Bulles", "ordre": 7, "produits": [{"id": "cava", "libelle": "Cava", "format": "verre", "cases": 2, "ordre": 1, "actif": true}, {"id": "champagne", "libelle": "Champagne", "format": "verre", "cases": 4, "ordre": 2, "actif": true}, {"id": "cava-btl", "libelle": "Cava", "format": "bouteille", "cases": 10, "ordre": 3, "actif": true}, {"id": "champagne-btl", "libelle": "Champagne", "format": "bouteille", "cases": 30, "ordre": 4, "actif": true}], "actif": true}]};
 
-var APP_VERSION = 'v31'; // = numéro du cache dans sw.js
+var APP_VERSION = 'v32'; // = numéro du cache dans sw.js
 var CAT_KEY = STORE_KEY + '-catalogue';
 var DEV_KEY = STORE_KEY + '-appareil';
 var FORMAT_CAT = 'chlorophylle-caisse/catalogue';
@@ -1423,10 +1445,11 @@ function vBoissons() {
   var det = cartBDetail(), tot = det.total, rac = CATALOGUE.raccourci ? drinkById(CATALOGUE.raccourci) : null;
   var html = '<div class="body"><div class="main">' +
     /* v31 : raccourci boisson, visible quelle que soit la catégorie */
-    (rac ? '<div class="racrow"><button class="rac" data-a="addB" data-v="' + esc(rac.p.id) + '">+ ' + esc(rac.p.libelle) + (rac.p.format === 'bouteille' ? ' (bouteille)' : '') +
-      '<small>' + plural(casesOffre(rac.p, rac.k).cases, 'case') + '</small></button></div>' : '') +
     '<div class="cats">' +
     cats.map(function (k) { return '<button class="cat' + (k.id === cat.id ? ' on' : '') + '" data-a="bcat" data-v="' + esc(k.id) + '">' + esc(k.nom) + '</button>'; }).join('') +
+    /* v32 : raccourci boisson en dernier sur la ligne des catégories */
+    (rac ? '<button class="cat rac" data-a="addB" data-v="' + esc(rac.p.id) + '">+ ' + esc(rac.p.libelle) + (rac.p.format === 'bouteille' ? ' (bouteille)' : '') +
+      '<small>' + plural(casesOffre(rac.p, rac.k).cases, 'case') + '</small></button>' : '') +
     '</div><div class="products">' +
     cat.produits.map(function (p) {
       var co = casesOffre(p, cat), lots = lotsVises(p, cat), badges = (co.offre ? [co.offre] : []).concat(lots);
