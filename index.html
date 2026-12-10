@@ -79,11 +79,22 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .cat{height:48px;padding:0 20px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font-size:17px;font-weight:700}
 .cat.on{border-color:var(--acc);background:var(--acc);color:var(--on-acc);font-weight:800}
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;align-content:start}
-.prod{height:118px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 14px;text-align:left;position:relative}
+.prod{min-height:118px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 14px;text-align:left;position:relative}
 .prod .m{font-size:18px;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prod .p{font-size:18px;font-weight:800;color:var(--acc)}
 .prod .p small{font-size:13px;color:var(--faint);font-weight:700;margin-left:6px}
 .prod.btl{background:linear-gradient(160deg,#20281c,var(--surface2));border-color:#4a5638}
+/* v31 : offres et raccourci boisson */
+.otag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:#0B0D08;background:var(--amber);border-radius:6px;padding:2px 6px;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prod.off{border-color:var(--amber)}
+s.was{color:var(--faint);font-weight:700;margin-right:2px}
+.ofx{color:var(--amber)}
+.line.offl{background:rgba(231,174,92,.08)}
+.line.offl .n{color:var(--amber)}
+.racrow{display:flex;flex-shrink:0}
+.rac{min-height:58px;min-width:240px;padding:0 22px;border:2px solid var(--acc);border-radius:14px;background:var(--surface2);color:var(--acc);font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rac small{font-size:14px;color:var(--muted);font-weight:700}
+.phone .rac{width:100%;min-height:54px;font-size:18px}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--on-acc);background:var(--gold);border-radius:6px;padding:2px 6px;margin-top:4px}
 .bigtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bigt{min-height:150px;border:1px solid var(--line2);border-radius:18px;background:var(--surface2);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:18px 20px;text-align:left}
@@ -256,7 +267,7 @@ label.f input{height:52px;border:1px solid var(--line2);border-radius:10px;paddi
 .phone .cats::-webkit-scrollbar{display:none}
 .phone .cat{flex-shrink:0;height:42px;padding:0 14px;font-size:15px}
 .phone .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.phone .prod{height:104px;padding:10px 12px}
+.phone .prod{min-height:104px;padding:10px 12px}
 .phone .prod .m{font-size:16px}
 .phone .bigtiles{gap:10px}
 .phone .bigt{min-height:120px;padding:14px}
@@ -308,7 +319,7 @@ var LOGO_S = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQ
 /* Catalogue intégré : utilisé tant que catalogue.json n'a pas pu être chargé (premier lancement sans réseau, aperçu). */
 var DEFAULT_CAT = {"format": "chlorophylle-caisse/catalogue", "formatVersion": 1, "version": 3, "date": "2026-10-30", "soiree": "Chlorophylle Night", "entrees": [{"id": "entree", "libelle": "Entrée", "prix": 15, "ordre": 1, "actif": true, "compte": "personne"}, {"id": "vip", "libelle": "Table VIP", "prix": 300, "ordre": 2, "actif": true, "compte": "table"}, {"id": "entree1", "libelle": "Entrée invité/prévente", "prix": 0, "ordre": 3, "actif": true, "compte": "personne"}, {"id": "entree2", "libelle": "Table VIP invité", "prix": 0, "ordre": 4, "actif": true, "compte": "table"}], "tickets": {"prixCase": 3, "casesParCarte": 18}, "prevente": {"modele": "^https://chlorophylle-night-by-xa\\.be/Chloropylle/admin/display_ev\\.php\\?q=([0-9a-fA-F]{32})&action=control$", "description": "QR officiels : https://chlorophylle-night-by-xa.be/Chloropylle/admin/display_ev.php?q=<32 caractères 0-9 a-f>&action=control (le groupe entre parenthèses est le code du billet)"}, "boissons": [{"id": "softs", "nom": "Softs", "ordre": 1, "produits": [{"id": "eau-plate", "libelle": "Eau plate", "format": "verre", "cases": 1, "ordre": 1, "actif": true}, {"id": "eau-petillante", "libelle": "Eau pétillante", "format": "verre", "cases": 1, "ordre": 2, "actif": true}, {"id": "coca", "libelle": "Coca-Cola", "format": "verre", "cases": 1, "ordre": 3, "actif": true}, {"id": "redbull", "libelle": "Red Bull", "format": "verre", "cases": 1, "ordre": 4, "actif": true}, {"id": "fanta", "libelle": "Fanta", "format": "verre", "cases": 1, "ordre": 5, "actif": true}, {"id": "sprite", "libelle": "Sprite", "format": "verre", "cases": 1, "ordre": 6, "actif": true}, {"id": "icetea", "libelle": "Ice Tea", "format": "verre", "cases": 1, "ordre": 7, "actif": true}], "actif": true}, {"id": "bieres", "nom": "Bières", "ordre": 2, "produits": [{"id": "jupiler", "libelle": "Jupiler", "format": "verre", "cases": 1, "ordre": 1, "actif": true}, {"id": "bertin-framboise", "libelle": "Bertinchamps Framboise 4,2 %", "format": "verre", "cases": 1, "ordre": 2, "actif": true}, {"id": "bertin-hiver", "libelle": "Bertinchamps Hiver 8 %", "format": "verre", "cases": 1, "ordre": 3, "actif": true}, {"id": "bertin-passion", "libelle": "Bertinchamps Passion 0 %", "format": "verre", "cases": 2, "ordre": 4, "actif": true}, {"id": "desperados", "libelle": "Desperados", "format": "verre", "cases": 2, "ordre": 5, "actif": true}], "actif": true}, {"id": "vins", "nom": "Vins", "ordre": 3, "produits": [{"id": "vin-rouge", "libelle": "Vin rouge", "format": "verre", "cases": 2, "ordre": 1, "actif": true}, {"id": "vin-blanc", "libelle": "Vin blanc", "format": "verre", "cases": 2, "ordre": 2, "actif": true}, {"id": "vin-rose", "libelle": "Vin rosé", "format": "verre", "cases": 2, "ordre": 3, "actif": true}, {"id": "vin-rouge-btl", "libelle": "Vin rouge", "format": "bouteille", "cases": 8, "ordre": 4, "actif": true}, {"id": "vin-blanc-btl", "libelle": "Vin blanc", "format": "bouteille", "cases": 8, "ordre": 5, "actif": true}, {"id": "vin-rose-btl", "libelle": "Vin rosé", "format": "bouteille", "cases": 8, "ordre": 6, "actif": true}], "actif": true}, {"id": "alcools", "nom": "Alcools", "ordre": 4, "produits": [{"id": "jack", "libelle": "Jack Daniel's", "format": "verre", "cases": 3, "ordre": 1, "actif": true}, {"id": "greygoose", "libelle": "Grey Goose", "format": "verre", "cases": 5, "ordre": 2, "actif": true}, {"id": "eristoff-rouge", "libelle": "Eristoff rouge", "format": "verre", "cases": 3, "ordre": 3, "actif": true}, {"id": "eristoff-blanc", "libelle": "Eristoff blanc", "format": "verre", "cases": 3, "ordre": 4, "actif": true}, {"id": "bacardi", "libelle": "Bacardi blanc", "format": "verre", "cases": 3, "ordre": 5, "actif": true}, {"id": "captain", "libelle": "Captain Morgan", "format": "verre", "cases": 3, "ordre": 6, "actif": true}, {"id": "bombay", "libelle": "Bombay Sapphire", "format": "verre", "cases": 3, "ordre": 7, "actif": true}], "actif": true}, {"id": "bouteilles", "nom": "Bouteilles", "ordre": 5, "produits": [{"id": "jack-btl", "libelle": "Jack Daniel's", "format": "bouteille", "cases": 36, "ordre": 1, "actif": true}, {"id": "greygoose-btl", "libelle": "Grey Goose", "format": "bouteille", "cases": 51, "ordre": 2, "actif": true}, {"id": "eristoff-rouge-btl", "libelle": "Eristoff rouge", "format": "bouteille", "cases": 36, "ordre": 3, "actif": true}, {"id": "eristoff-blanc-btl", "libelle": "Eristoff blanc", "format": "bouteille", "cases": 36, "ordre": 4, "actif": true}, {"id": "bacardi-btl", "libelle": "Bacardi blanc", "format": "bouteille", "cases": 36, "ordre": 5, "actif": true}, {"id": "captain-btl", "libelle": "Captain Morgan", "format": "bouteille", "cases": 36, "ordre": 6, "actif": true}, {"id": "bombay-btl", "libelle": "Bombay Sapphire", "format": "bouteille", "cases": 36, "ordre": 7, "actif": true}], "actif": true}, {"id": "cocktails", "nom": "Cocktails", "ordre": 6, "produits": [{"id": "chloro", "libelle": "Chlorophylle Night", "format": "verre", "cases": 3, "ordre": 1, "actif": true}, {"id": "aperol", "libelle": "Apérol Spritz", "format": "verre", "cases": 3, "ordre": 2, "actif": true}, {"id": "stgermain", "libelle": "St-Germain Spritz", "format": "verre", "cases": 3, "ordre": 3, "actif": true}], "actif": true}, {"id": "bulles", "nom": "Bulles", "ordre": 7, "produits": [{"id": "cava", "libelle": "Cava", "format": "verre", "cases": 2, "ordre": 1, "actif": true}, {"id": "champagne", "libelle": "Champagne", "format": "verre", "cases": 4, "ordre": 2, "actif": true}, {"id": "cava-btl", "libelle": "Cava", "format": "bouteille", "cases": 10, "ordre": 3, "actif": true}, {"id": "champagne-btl", "libelle": "Champagne", "format": "bouteille", "cases": 30, "ordre": 4, "actif": true}], "actif": true}]};
 
-var APP_VERSION = 'v30'; // = numéro du cache dans sw.js
+var APP_VERSION = 'v31'; // = numéro du cache dans sw.js
 var CAT_KEY = STORE_KEY + '-catalogue';
 var DEV_KEY = STORE_KEY + '-appareil';
 var FORMAT_CAT = 'chlorophylle-caisse/catalogue';
@@ -364,11 +375,42 @@ function normalizeCatalogue(c) {
   }).filter(function (k) { return k.produits.length; });
   if (!entrees.length) throw new Error('Aucune entrée active.');
   if (!cats.length) throw new Error('Aucune boisson active.');
+  /* v31 : raccourci boisson (parametres.raccourciArticle) ; boisson introuvable ou masquée → pas de raccourci, sans erreur */
+  var rac = null;
+  try {
+    var ra = c.parametres && c.parametres.raccourciArticle;
+    if (ra && ra.actif === true && ra.produitId != null) cats.forEach(function (k) { k.produits.forEach(function (p) { if (p.id === String(ra.produitId)) rac = p.id; }); });
+  } catch (e) { rac = null; }
   var modele = null;
   var pv = c.prevente || DEFAULT_CAT.prevente; // ancien catalogue sans modèle : modèle intégré
   if (pv && pv.modele) { try { new RegExp(pv.modele); modele = String(pv.modele); } catch (e) { throw new Error('Modèle des QR de prévente invalide.'); } }
   return { version: Number(c.version) || 0, date: String(c.date || ''), soiree: String(c.soiree || 'Chlorophylle Night'), integre: !!c.integre, modeleQR: modele,
-    entrees: entrees, tickets: { prixCase: pc, casesParCarte: cpc }, boissons: cats };
+    entrees: entrees, tickets: { prixCase: pc, casesParCarte: cpc }, boissons: cats, offres: normOffres(c.offres), raccourci: rac };
+}
+/* ---------- Offres sur les boissons (v31) ----------
+   Publiées par l'Admin dans catalogue.json › offres. Une offre mal formée est ignorée seule ; jamais d'erreur de catalogue.
+   Remise en cases : casesMoins (c − valeur), casesFixe (valeur), lot (X achetés, Y offerts). */
+function normOffres(list) {
+  if (!Array.isArray(list)) return [];
+  var out = [], dm = /^\d{4}-\d{2}-\d{2}$/, hm = /^([01]\d|2[0-3]):[0-5]\d$/;
+  function ent(v, min) { v = Number(v); return isFinite(v) && v % 1 === 0 && v >= min; }
+  function ids(one, many) { return [].concat(one != null && one !== '' ? [one] : [], Array.isArray(many) ? many : []).map(String); }
+  list.forEach(function (o) {
+    try {
+      if (!o || typeof o !== 'object' || !o.id || o.actif === false) return;
+      var r = o.remise || {}, rem;
+      if (r.type === 'casesMoins' && ent(r.valeur, 1)) rem = { type: 'casesMoins', valeur: Number(r.valeur) };
+      else if (r.type === 'casesFixe' && ent(r.valeur, 0)) rem = { type: 'casesFixe', valeur: Number(r.valeur) };
+      else if (r.type === 'lot' && ent(r.achetes, 1) && ent(r.offerts, 1)) { rem = { type: 'lot', achetes: Number(r.achetes), offerts: Number(r.offerts) }; if (r.memeArticle === true || o.memeArticle === true) rem.memeArticle = true; }
+      else return; // remise inconnue
+      var prods = ids(o.produitId, o.produitIds), kats = ids(o.categorieId, o.categorieIds), tous = o.tousArticles === true;
+      if (!tous && !prods.length && !kats.length) return; // pas de cible
+      out.push({ id: String(o.id), libelle: String(o.libelle || o.id), remise: rem, tous: tous, prods: prods, cats: kats,
+        dateDebut: dm.test(o.dateDebut) ? o.dateDebut : '', dateFin: dm.test(o.dateFin) ? o.dateFin : '',
+        heureDebut: hm.test(o.heureDebut) ? o.heureDebut : '', heureFin: hm.test(o.heureFin) ? o.heureFin : '' });
+    } catch (e) {}
+  });
+  return out;
 }
 var CATALOGUE;
 try { CATALOGUE = normalizeCatalogue(JSON.parse(localStorage.getItem(CAT_KEY))); } catch (e) { CATALOGUE = null; }
@@ -376,6 +418,60 @@ if (!CATALOGUE) { var dc = JSON.parse(JSON.stringify(DEFAULT_CAT)); dc.integre =
 function catalogueLabel(c) { return (c.integre ? 'Catalogue intégré v' : 'Catalogue v') + c.version + (c.date ? ' du ' + frDate(c.date) : ''); }
 function PC() { return CATALOGUE.tickets.prixCase; }
 function CPC() { return CATALOGUE.tickets.casesParCarte; }
+function hmMin(h) { return parseInt(h.slice(0, 2), 10) * 60 + parseInt(h.slice(3, 5), 10); }
+/* Offre valable à l'instant d : dates comparées à la soirée (midi à midi), heures de l'appareil (début inclus, fin exclue, peut passer minuit) */
+function offreActive(o, d) {
+  d = d || new Date();
+  var n = nightOf(d);
+  if (o.dateDebut && n < o.dateDebut) return false;
+  if (o.dateFin && n > o.dateFin) return false;
+  if (o.heureDebut || o.heureFin) {
+    var m = d.getHours() * 60 + d.getMinutes(), a = o.heureDebut ? hmMin(o.heureDebut) : 0, b = o.heureFin ? hmMin(o.heureFin) : 1440;
+    if (b === 0) b = 1440; // fin à 00:00 = minuit
+    if (a < b) return m >= a && m < b;
+    if (a > b) return m >= a || m < b;
+  }
+  return true;
+}
+function offreVise(o, pid, kid) { return o.tous || o.prods.indexOf(pid) >= 0 || o.cats.indexOf(kid) >= 0; }
+function offresActives(d) { return (CATALOGUE.offres || []).filter(function (o) { return offreActive(o, d); }); }
+function offreInfo(o) { return { id: o.id, libelle: o.libelle, remise: JSON.parse(JSON.stringify(o.remise)) }; }
+/* § 2 : nombre de cases d'une boisson maintenant (le plus petit ; une offre qui ne baisse rien est ignorée) */
+function casesOffre(p, k, d) {
+  var c = p.cases, best = null;
+  offresActives(d).forEach(function (o) {
+    if (o.remise.type === 'lot' || !offreVise(o, p.id, k.id)) return;
+    var v = o.remise.type === 'casesMoins' ? Math.max(0, p.cases - o.remise.valeur) : o.remise.valeur;
+    if (v < c) { c = v; best = o; }
+  });
+  return { cases: c, offre: best };
+}
+function lotsVises(p, k, d) { return offresActives(d).filter(function (o) { return o.remise.type === 'lot' && offreVise(o, p.id, k.id); }); }
+/* § 3 : pièces offertes par les offres « X achetés, Y offerts ». Une pièce n'est offerte qu'une fois :
+   on retient d'abord l'offre qui offre le plus de cases, puis on recalcule les autres sur les pièces restantes. */
+function lotsPanier(cart, d) {
+  var lots = offresActives(d).filter(function (o) { return o.remise.type === 'lot'; }), pieces = [], free = cart.map(function () { return {}; });
+  cart.forEach(function (l, i) { for (var u = 0; u < l.qty; u++) pieces.push({ i: i, c: l.cases, pid: l.id, kid: l.catId, pris: false }); });
+  function choix(o) {
+    var single = !o.tous && !o.cats.length && o.prods.length === 1, groupes = {}, sel = [];
+    pieces.forEach(function (x) { if (x.pris || !offreVise(o, x.pid, x.kid)) return; var g = o.remise.memeArticle && !single ? x.pid : '*'; (groupes[g] = groupes[g] || []).push(x); });
+    Object.keys(groupes).forEach(function (g) {
+      var gr = groupes[g], n = Math.floor(gr.length / (o.remise.achetes + o.remise.offerts)) * o.remise.offerts;
+      sel = sel.concat(gr.slice().sort(function (a, b) { return a.c - b.c; }).slice(0, n)); // les moins chères
+    });
+    return sel;
+  }
+  var reste = lots.slice();
+  while (reste.length) {
+    var best = null, bs = null, bv = -1;
+    reste.forEach(function (o) { var s = choix(o), v = s.reduce(function (a, x) { return a + x.c; }, 0); if (s.length && v > bv) { best = o; bs = s; bv = v; } });
+    if (!best) break;
+    bs.forEach(function (x) { x.pris = true; free[x.i][best.id] = (free[x.i][best.id] || 0) + 1; });
+    reste.splice(reste.indexOf(best), 1);
+  }
+  return { free: free, offres: lots };
+}
+function drinkByIdIn(c, id) { var r = null; c.boissons.forEach(function (k) { k.produits.forEach(function (p) { if (p.id === id) r = p; }); }); return r; }
 function drinkById(id) { var r = null; CATALOGUE.boissons.forEach(function (k) { k.produits.forEach(function (p) { if (p.id === id) r = { p: p, k: k }; }); }); return r; }
 
 /* ---------- Appareil ---------- */
@@ -426,7 +522,29 @@ function addRecord(r) {
 function remiseE(l) { return Math.min(Math.max(0, l.remise || 0), r2(l.prix * l.qty)); }
 function lineTotE(l) { return r2(l.prix * l.qty - remiseE(l)); }
 function cartETotal() { return r2(S.cartE.reduce(function (a, l) { return a + lineTotE(l); }, 0)); }
-function cartBCases() { return S.cartB.reduce(function (a, l) { return a + l.cases * l.qty; }, 0); }
+/* Détail de la commande Boissons avec les offres : lignes à enregistrer (pièces offertes sur leur propre ligne) et cases à barrer */
+function cartBDetail(d) {
+  var L = lotsPanier(S.cartB, d), lignes = [], tot = 0, rem = 0;
+  S.cartB.forEach(function (l, i) {
+    var f = L.free[i], nf = 0, cn = l.casesNormal != null ? l.casesNormal : l.cases;
+    Object.keys(f).forEach(function (id) { nf += f[id]; });
+    var paid = l.qty - nf;
+    if (paid > 0) {
+      var o = { produitId: l.id, categorie: l.categorie, libelle: l.libelle, format: l.format, cases: l.cases, quantite: paid, totalCases: l.cases * paid };
+      if (l.offre) { o.casesNormal = cn; o.offre = l.offre; o.remiseOffreCases = (cn - l.cases) * paid; rem += o.remiseOffreCases; }
+      lignes.push(o); tot += o.totalCases;
+    }
+    Object.keys(f).forEach(function (id) {
+      var of = L.offres.filter(function (x) { return x.id === id; })[0];
+      var g = { produitId: l.id, categorie: l.categorie, libelle: l.libelle, format: l.format, cases: 0, quantite: f[id], totalCases: 0,
+        casesNormal: cn, offre: offreInfo(of), remiseOffreCases: cn * f[id] };
+      Object.defineProperty(g, 'ligne', { value: i, enumerable: false }); // pour l'affichage, jamais enregistré
+      lignes.push(g); rem += g.remiseOffreCases;
+    });
+  });
+  return { lignes: lignes, total: tot, remise: rem, free: L.free };
+}
+function cartBCases() { return cartBDetail().total; }
 function payTotal() { return S.caisse === 'entrees' ? cartETotal() : S.tk.cases * PC(); }
 function tkText(n) {
   var c = Math.floor(n / CPC()), r = n % CPC();
@@ -472,6 +590,7 @@ function summarize(list) {
       R.tickets.ventes++; R.tickets.recette += r.total; R.tickets.cases += r.cases; R.tickets.cartes += r.cartes; R.tickets.casesSeules += r.casesSeules;
     } else if (r.type === 'commande') {
       R.boissons.commandes++; R.boissons.cases += r.totalCases; hour(r, 'commandes', 1);
+      if (r.remiseOffresCases) R.boissons.casesOffertes = (R.boissons.casesOffertes || 0) + r.remiseOffresCases;
       r.lignes.forEach(function (l) {
         var p = R.boissons.produits[l.produitId] || (R.boissons.produits[l.produitId] = { libelle: l.libelle, categorie: l.categorie, format: l.format, quantite: 0, cases: 0 });
         p.quantite += l.quantite; p.cases += l.totalCases;
@@ -686,20 +805,23 @@ var A = {
   bcat: function (id) { S.bcat = id; },
   addB: function (id) {
     var d = drinkById(id); if (!d) return;
-    var l = S.cartB.filter(function (x) { return x.id === id && x.cases === d.p.cases; })[0];
-    if (l) l.qty++; else S.cartB.push({ id: id, libelle: d.p.libelle, format: d.p.format, categorie: d.k.nom, cases: d.p.cases, qty: 1 });
+    /* v31 : nombre de cases fixé à l'entrée dans la commande (offres comprises) */
+    var co = casesOffre(d.p, d.k), of = co.offre ? offreInfo(co.offre) : null;
+    var l = S.cartB.filter(function (x) { return x.id === id && x.cases === co.cases && (x.offre ? x.offre.id : '') === (of ? of.id : ''); })[0];
+    if (l) l.qty++;
+    else { l = { id: id, libelle: d.p.libelle, format: d.p.format, categorie: d.k.nom, catId: d.k.id, cases: co.cases, casesNormal: d.p.cases, qty: 1 }; if (of) l.offre = of; S.cartB.push(l); }
   },
   incB: function (i) { S.cartB[+i].qty++; },
   decB: function (i) { i = +i; if (--S.cartB[i].qty <= 0) S.cartB.splice(i, 1); },
   clearB: function () { S.cartB = []; },
   saveB: function () {
     if (!S.cartB.length) return;
-    var night = tonight(), tot = cartBCases();
+    var night = tonight(), det = cartBDetail(), tot = det.total;
     var r = { id: nextId('boissons', night, 'B'), caisse: 'boissons', type: 'commande',
-      lignes: S.cartB.map(function (l) { return { produitId: l.id, categorie: l.categorie, libelle: l.libelle, format: l.format, cases: l.cases, quantite: l.qty, totalCases: l.cases * l.qty }; }),
-      totalCases: tot, valeur: r2(tot * PC()) };
+      lignes: det.lignes, totalCases: tot, valeur: r2(tot * PC()) };
+    if (det.lignes.some(function (l) { return l.offre; })) r.remiseOffresCases = det.remise; // v31 : cases offertes par les offres
     S.cartB = []; S.cartOpen = false;
-    if (addRecord(r)) { S.modal = 'okB'; S.okCases = tot; S.okLines = r.lignes; } // reste affiché jusqu'à « OK »
+    if (addRecord(r)) { S.modal = 'okB'; S.okCases = tot; S.okLines = r.lignes; S.okRemise = det.remise; } // reste affiché jusqu'à « OK »
     else S.storageMsg = 'Commande NON enregistrée dans l’appareil';
   },
   // Encaissement
@@ -1238,7 +1360,7 @@ function vEntrees() {
   return html + '</div>';
 }
 
-function vCart(K, cart, unit, lineTot, footer, title, emptyTxt, barTotal) {
+function vCart(K, cart, unit, lineTot, footer, title, emptyTxt, barTotal, extra) {
   var html = '';
   if (PHONE && cart.length && !S.cartOpen) {
     var nb = cart.reduce(function (a, l) { return a + l.qty; }, 0);
@@ -1249,9 +1371,9 @@ function vCart(K, cart, unit, lineTot, footer, title, emptyTxt, barTotal) {
   if (!cart.length) html += '<div class="empty">' + emptyTxt + '</div>';
   cart.forEach(function (l, i) {
     var clic = K === 'E' && l.prix > 0;
-    html += '<div class="line"><div class="info"' + (clic ? ' data-a="remE" data-v="' + i + '" style="cursor:pointer" title="Toucher pour une remise"' : '') + '><span class="n">' + esc(l.libelle) + (l.format === 'bouteille' ? ' <span class="pill">bouteille</span>' : '') + '</span><span class="u">' + unit(l) + '</span></div>' +
+    html += '<div class="line"><div class="info"' + (clic ? ' data-a="remE" data-v="' + i + '" style="cursor:pointer" title="Toucher pour une remise"' : '') + '><span class="n">' + esc(l.libelle) + (l.format === 'bouteille' ? ' <span class="pill">bouteille</span>' : '') + '</span><span class="u">' + unit(l, i) + '</span></div>' +
       '<div class="qty"><button data-a="dec' + K + '" data-v="' + i + '" aria-label="Retirer un">−</button><span>' + l.qty + '</span><button data-a="inc' + K + '" data-v="' + i + '" aria-label="Ajouter un">+</button></div>' +
-      '<span class="t">' + lineTot(l) + '</span></div>';
+      '<span class="t">' + lineTot(l, i) + '</span></div>' + (extra ? extra(l, i) : '');
   });
   return html + '</div><div class="cart-f">' + footer + '</div></div>';
 }
@@ -1297,17 +1419,33 @@ function vTickets() {
 
 /* ---------- Caisse 3 : Boissons ---------- */
 function vBoissons() {
-  var cats = CATALOGUE.boissons, cat = cats.filter(function (k) { return k.id === S.bcat; })[0] || cats[0], pc = PC(), tot = cartBCases();
-  var html = '<div class="body"><div class="main"><div class="cats">' +
+  var cats = CATALOGUE.boissons, cat = cats.filter(function (k) { return k.id === S.bcat; })[0] || cats[0], pc = PC();
+  var det = cartBDetail(), tot = det.total, rac = CATALOGUE.raccourci ? drinkById(CATALOGUE.raccourci) : null;
+  var html = '<div class="body"><div class="main">' +
+    /* v31 : raccourci boisson, visible quelle que soit la catégorie */
+    (rac ? '<div class="racrow"><button class="rac" data-a="addB" data-v="' + esc(rac.p.id) + '">+ ' + esc(rac.p.libelle) + (rac.p.format === 'bouteille' ? ' (bouteille)' : '') +
+      '<small>' + plural(casesOffre(rac.p, rac.k).cases, 'case') + '</small></button></div>' : '') +
+    '<div class="cats">' +
     cats.map(function (k) { return '<button class="cat' + (k.id === cat.id ? ' on' : '') + '" data-a="bcat" data-v="' + esc(k.id) + '">' + esc(k.nom) + '</button>'; }).join('') +
     '</div><div class="products">' +
     cat.produits.map(function (p) {
-      return '<button class="prod' + (p.format === 'bouteille' ? ' btl' : '') + '" data-a="addB" data-v="' + esc(p.id) + '"><div style="display:flex;flex-direction:column;gap:2px;align-items:flex-start"><span class="m">' + esc(p.libelle) + '</span>' +
-        (p.format === 'bouteille' ? '<span class="tag">Bouteille</span>' : '') + '</div><span class="p">' + plural(p.cases, 'case') + '<small>' + money(p.cases * pc) + '</small></span></button>';
+      var co = casesOffre(p, cat), lots = lotsVises(p, cat), badges = (co.offre ? [co.offre] : []).concat(lots);
+      return '<button class="prod' + (p.format === 'bouteille' ? ' btl' : '') + (badges.length ? ' off' : '') + '" data-a="addB" data-v="' + esc(p.id) + '"><div style="display:flex;flex-direction:column;gap:2px;align-items:flex-start"><span class="m">' + esc(p.libelle) + '</span>' +
+        (p.format === 'bouteille' ? '<span class="tag">Bouteille</span>' : '') +
+        badges.map(function (o) { return '<span class="otag">' + esc(o.libelle) + '</span>'; }).join('') + '</div>' +
+        '<span class="p">' + (co.cases < p.cases ? '<s class="was">' + p.cases + '</s> ' : '') + plural(co.cases, 'case') + '<small>' + money(co.cases * pc) + '</small></span></button>';
     }).join('') + '</div></div>';
-  html += vCart('B', S.cartB, function (l) { return plural(l.cases, 'case') + ' / unité'; }, function (l) { return plural(l.cases * l.qty, 'case'); },
-    '<div class="barrer"><b>' + tot + '</b><span>' + (tot > 1 ? 'cases à barrer' : 'case à barrer') + '</span><span style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--faint)">valeur ' + money(tot * pc) + '</span></div>' +
-    '<button class="pay" data-a="saveB"' + (S.cartB.length ? '' : ' disabled') + '>Valider la commande</button>', 'Commande', 'Touchez une boisson pour l’ajouter', plural(tot, 'case'));
+  html += vCart('B', S.cartB, function (l) {
+      return (l.offre ? '<s class="was">' + l.casesNormal + '</s> ' : '') + plural(l.cases, 'case') + ' / unité' + (l.offre ? ' · <b class="ofx">' + esc(l.offre.libelle) + '</b>' : '');
+    }, function (l, i) { var nf = 0; Object.keys(det.free[i] || {}).forEach(function (k) { nf += det.free[i][k]; }); return plural(l.cases * (l.qty - nf), 'case'); },
+    '<div class="barrer"><b>' + tot + '</b><span>' + (tot > 1 ? 'cases à barrer' : 'case à barrer') + '</span><span style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--faint)">valeur ' + money(tot * pc) +
+      (det.remise ? ' · <i class="ofx" style="font-style:normal;font-weight:800">' + plural(det.remise, 'case offerte', 'cases offertes') + '</i>' : '') + '</span></div>' +
+    '<button class="pay" data-a="saveB"' + (S.cartB.length ? '' : ' disabled') + '>Valider la commande</button>', 'Commande', 'Touchez une boisson pour l’ajouter', plural(tot, 'case'),
+    function (l, i) {
+      return det.lignes.filter(function (g) { return g.ligne === i; }).map(function (g) {
+        return '<div class="line offl"><div class="info"><span class="n">' + esc(g.libelle) + ' × ' + g.quantite + ' — offerte</span><span class="u ofx">' + esc(g.offre.libelle) + '</span></div><span class="t">0 case</span></div>';
+      }).join('');
+    });
   return html + '</div>';
 }
 
@@ -1336,7 +1474,7 @@ function vHist() {
     else if (isQ(v)) { lines = ['Prévente QR' + (nbQ(v) > 1 ? ' · <strong>' + nbQ(v) + ' entrées</strong>' : '') + (v.forcee ? ' <span class="pill warn">' + ({ format: 'QR non reconnu accepté', inconnu: 'hors liste, accepté', date: 'autre soirée, accepté', nonpaye: 'non payé, accepté' }[v.anomalie] || 'doublon accepté') + '</span>' : v.controle === 'liste' ? ' <span class="pill">liste ✓</span>' : ''), '<span class="sub" style="word-break:break-all">' + esc(v.code) + '</span>']; tt = '0 €'; pm = 'Prévente'; }
     else if (v.type === 'entree') { lines = v.lignes.map(function (l) { return l.quantite + ' × ' + esc(l.libelle) + (l.remise ? ' <span class="pill warn">remise −' + money(l.remise) + '</span>' : ''); }); pm = payText(v.paiement); tt = money(v.total); }
     else if (v.type === 'ticket') { lines = [plural(v.cases, 'case') + ' (' + tkText(v.cases) + ')']; if (v.budget) lines.push('<span class="sub">budget ' + money(v.budget) + '</span>'); pm = payText(v.paiement); tt = money(v.total); }
-    else { lines = v.lignes.map(function (l) { return l.quantite + ' × ' + esc(l.libelle) + (l.format === 'bouteille' ? ' (bouteille)' : '') + ' · ' + plural(l.totalCases, 'case'); }); pm = 'à barrer'; tt = plural(v.totalCases, 'case'); }
+    else { lines = v.lignes.map(function (l) { return l.quantite + ' × ' + esc(l.libelle) + (l.format === 'bouteille' ? ' (bouteille)' : '') + ' · ' + (l.offre && !l.totalCases ? 'offerte' : plural(l.totalCases, 'case')) + (l.offre ? ' <span class="pill">' + esc(l.offre.libelle) + '</span>' : ''); }); pm = 'à barrer'; tt = plural(v.totalCases, 'case'); }
     var an = v.annulation;
     html += '<div class="sale' + (an ? ' cancelled' : '') + '"><span class="h">' + hhmm(v.horodatage) + '</span><div class="l">' + lines.map(function (x) { return '<span>' + x + '</span>'; }).join('') +
       (an ? '<span class="annul">Annulé à ' + hhmm(an.horodatage) + (an.motif ? ' · ' + esc(an.motif) : '') + '</span>' : '') + '</div>' +
@@ -1499,7 +1637,8 @@ function vOkB() {
     '<div class="bigok"><b>' + n + '</b><span>' + (n > 1 ? 'cases à barrer' : 'case à barrer') + '</span></div>' +
     '<div style="display:flex;align-items:center;gap:10px;width:100%">' + box(c, c > 1 ? 'cartes pleines' : 'carte pleine') + '<span style="font-size:28px;font-weight:800">+</span>' + box(r, r > 1 ? 'cases en plus' : 'case en plus') + '</div>' +
     '<div class="sub" style="font-size:14px">carte pleine = ' + cpc + ' cases</div>' +
-    '<div class="sub" style="line-height:1.5">' + (S.okLines || []).map(function (l) { return l.quantite + ' × ' + esc(l.libelle) + (l.format === 'bouteille' ? ' (bouteille)' : ''); }).join(' · ') + '</div>' +
+    '<div class="sub" style="line-height:1.5">' + (S.okLines || []).map(function (l) { return l.quantite + ' × ' + esc(l.libelle) + (l.format === 'bouteille' ? ' (bouteille)' : '') + (l.offre ? (l.totalCases ? ' (' + esc(l.offre.libelle) + ')' : ' — offerte (' + esc(l.offre.libelle) + ')') : ''); }).join(' · ') + '</div>' +
+    (S.okRemise ? '<div class="sub ofx" style="font-weight:700">Offres : ' + plural(S.okRemise, 'case offerte', 'cases offertes') + '</div>' : '') +
     '<button class="btn btn-primary" data-a="close" style="width:100%;height:60px;font-size:20px">OK · nouvelle commande</button></div></div>';
 }
 
@@ -1627,7 +1766,9 @@ function vImport() {
     '<div style="display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px"><strong style="font-size:18px">' + esc(catalogueLabel(c)) + '</strong>' +
     '<span class="sub">Entrées : ' + c.entrees.map(function (e) { return esc(e.libelle) + ' ' + money(e.prix); }).join(' · ') + '</span>' +
     '<span class="sub">Tickets : ' + money(c.tickets.prixCase) + ' la case, cartes de ' + c.tickets.casesParCarte + ' cases</span>' +
-    '<span class="sub">Boissons : ' + c.boissons.map(function (k) { return esc(k.nom) + ' (' + k.produits.length + ')'; }).join(' · ') + '</span></div>' +
+    '<span class="sub">Boissons : ' + c.boissons.map(function (k) { return esc(k.nom) + ' (' + k.produits.length + ')'; }).join(' · ') + '</span>' +
+    (c.offres.length ? '<span class="sub">Offres : ' + c.offres.map(function (o) { return esc(o.libelle); }).join(' · ') + '</span>' : '') +
+    (c.raccourci && drinkByIdIn(c, c.raccourci) ? '<span class="sub">Raccourci : + ' + esc(drinkByIdIn(c, c.raccourci).libelle) + '</span>' : '') + '</div>' +
     ((S.cartE.length || S.cartB.length || S.tk.cases) ? '<div class="result ko" style="font-size:15px;font-weight:700">Les paniers en cours seront vidés.</div>' : '') +
     '<div class="sub">Ce qui est déjà enregistré ne change pas.</div>' +
     '<div class="actions"><button class="btn" data-a="close">Plus tard</button><button class="btn btn-primary" data-a="installCatalogue">Installer</button></div></div></div>';
@@ -1685,6 +1826,8 @@ function loadSiteCatalogue(manual) {
     .catch(function () { S.catLoading = false; if (manual) toast('Pas de réseau : impossible de vérifier le catalogue'); render(); });
 }
 render();
+/* v31 : les offres à heures changent l'affichage des boissons sans action : rafraîchir la caisse Boissons chaque minute (hors fenêtre ou saisie) */
+setInterval(function () { if (S.screen === 'pos' && S.caisse === 'boissons' && S.tab === 'caisse' && !S.modal && !S.menu && (CATALOGUE.offres || []).length) render(); }, 60000);
 if (location.protocol !== 'file:') loadSiteCatalogue(false);
 if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
 /* Mise à jour de l'app : le nouveau service worker prend la main dès qu'il est installé ;

@@ -6,7 +6,7 @@ Application de caisse pour la soirée **Chlorophylle Night by 'Xa**, sur tablett
 |---|---|
 | **Entrées** | Entrée 15 €, Table VIP 300 €, **Entrée invité/prévente (0 €)**, **Table VIP invité (0 €)**, encaissement Cash / Bancontact / Mixte. **Remise** : toucher une ligne payante du panier (nom de l'entrée) pour encoder une remise en euros sur cette ligne (limitée au montant de la ligne) ; elle apparaît dans le panier, l'historique et les fichiers envoyés (`remise` sur la ligne, `total` = montant après remise). Un panier qui ne contient que des articles à 0 € se valide directement (bouton **Valider (0 €)**, sans écran de paiement). Tuile **Scanner une prévente** : contrôle du format du QR officiel, puis choix du **nombre d'entrées** liées au QR (pas de contrôle des doublons). |
 | **Tickets** | Cartes de 18 cases à 3 € la case (54 € la carte). Boutons + / − 1 carte et + / − 1 case. Pavé « Le client demande… » : **un nombre de cases** (calcule le prix) ou **un budget** (calcule le maximum de cases et ce qui reste). Encaissement normal. |
-| **Boissons** | Le serveur encode la commande ; l'app affiche le **nombre de cases à barrer** sur la carte du client. Aucun encaissement. |
+| **Boissons** | Le serveur encode la commande ; l'app affiche le **nombre de cases à barrer** sur la carte du client. Aucun encaissement. **Offres** et **raccourci** (v31) : voir plus bas. |
 
 L'accueil propose les 3 caisses. Pour changer de caisse, revenir à l'accueil (toucher le logo en haut à gauche). Chaque appareil peut servir n'importe quelle caisse.
 
@@ -73,6 +73,16 @@ Prévente **sans QR code** ou invité : tuile **« Entrée invité/prévente »*
 
 **Phase de test** : menu **⋮ → TEST · Effacer les préventes** efface toutes les préventes scannées sur l'appareil (remise à zéro du compteur pendant les tests). Les entrées payantes, tickets et commandes ne sont pas touchés. **À retirer avant la soirée** (`TEST_EFFACER_PREVENTES = false` dans `index.html`).
 
+## Offres sur les boissons et raccourci (v31)
+
+Réglés dans l'**app Admin** (Chlorophylle Night › Offres, et › Paramètres), publiés avec le catalogue. Rien à régler sur les tablettes : elles les reçoivent avec « Installer » le nouveau catalogue.
+
+- **Offres en cases** (« −1 case Cocktails », « Cava à 8 cases ») : pendant l'offre, la tuile montre l'ancien nombre barré, le nouveau et un badge orange avec le nom de l'offre. Le nombre de cases est fixé quand la boisson entre dans la commande : il ne change plus si l'heure de fin passe pendant la commande.
+- **Offres « X achetés, Y offerts »** (« 3 + 1 Jupiler ») : la commande ajoute toute seule une ligne orange « Jupiler × 1 — offerte (3 + 1 Jupiler) » à 0 case, avec les boissons qui valent le moins de cases. Si on retire une boisson et que le lot n'est plus complet, elle redevient payante.
+- Les dates d'une offre suivent la soirée (de midi à midi) ; les heures suivent l'horloge de la tablette, une plage peut passer minuit (22:00 → 03:00).
+- Sous le total « cases à barrer » : le nombre de cases offertes. L'historique montre le nom de l'offre sur chaque ligne.
+- **Raccourci** : un gros bouton « + Jupiler » au-dessus des catégories, toujours visible, qui ajoute 1 Jupiler comme sa tuile (offres comprises). Pas de raccourci réglé dans l'Admin → pas de bouton.
+
 ## Envoi des ventes sur GitHub (dépôt privé `scraper147/ventes`)
 
 Les soirées vont dans le dossier **`soiree/`** du dépôt privé des ventes, avec le jeton et la phrase de passe des caisses.
@@ -101,9 +111,9 @@ Le catalogue (prix des entrées, prix de la case et nombre de cases par carte, b
 
 ## Mettre à jour l'app
 
-Remplacer les fichiers sur GitHub, **et augmenter le numéro de cache dans `sw.js`** (actuellement `PREFIX + 'v30'`) ainsi que `APP_VERSION` dans `index.html` (même numéro).
+Remplacer les fichiers sur GitHub, **et augmenter le numéro de cache dans `sw.js`** (actuellement `PREFIX + 'v31'`) ainsi que `APP_VERSION` dans `index.html` (même numéro).
 
-- Le numéro de version s'affiche en bas de l'accueil (« App v30 · … ») : c'est le moyen de vérifier qu'un appareil a bien la dernière version.
+- Le numéro de version s'affiche en bas de l'accueil (« App v31 · … ») : c'est le moyen de vérifier qu'un appareil a bien la dernière version.
 - GitHub Pages met 1 à 2 minutes à publier après le commit.
 - Depuis la v12, l'appareil prend la nouvelle version à l'ouverture de l'app avec réseau et se recharge tout seul (sur l'accueil, jamais pendant une vente).
 - Si un appareil reste sur une ancienne version : fermer complètement l'app (balayer dans les apps récentes), attendre une dizaine de minutes, la rouvrir avec réseau, puis la fermer et rouvrir encore une fois. **Ne jamais effacer les données de Chrome** pour forcer la mise à jour : les ventes de l'appareil seraient perdues.
