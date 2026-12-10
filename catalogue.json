@@ -1,7 +1,7 @@
 {
   "format": "chlorophylle-caisse/catalogue",
   "formatVersion": 1,
-  "version": 14,
+  "version": 15,
   "date": "2026-12-10",
   "soiree": "Alice 2026",
   "entrees": [
@@ -515,7 +515,7 @@
   "parametres": {
     "raccourciArticle": {
       "actif": true,
-      "produitId": "vins-1"
+      "produitId": "vins-2"
     }
   },
   "offres": [
