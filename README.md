@@ -106,14 +106,15 @@ Le catalogue (prix des entrées, prix de la case et nombre de cases par carte, b
 - À la prochaine ouverture avec réseau, chaque appareil propose **Installer** le nouveau catalogue ; menu **⋮ → Vérifier le catalogue** pour forcer la vérification.
 - Un catalogue de secours est intégré à l'app : il sert uniquement si `catalogue.json` n'a jamais pu être chargé.
 - Les `id` des boissons ne doivent pas changer pendant une soirée.
+- Boissons : le nombre de cases peut être **0** (boisson offerte) ; elle se commande normalement et ne compte aucune case à barrer.
 - Entrées : le prix peut être **0** (invités). Champ facultatif `compte` : `"personne"` (compte dans les entrées) ou `"table"` (compte dans les tables VIP) ; sans ce champ, un `id` ou libellé contenant « vip » ou « table » est compté comme table.
 - L'id **`prevente-qr`** est réservé aux préventes scannées. On peut l'ajouter au catalogue (prix 0) pour changer son libellé ; il n'apparaît jamais comme tuile.
 
 ## Mettre à jour l'app
 
-Remplacer les fichiers sur GitHub, **et augmenter le numéro de cache dans `sw.js`** (actuellement `PREFIX + 'v32'`) ainsi que `APP_VERSION` dans `index.html` (même numéro).
+Remplacer les fichiers sur GitHub, **et augmenter le numéro de cache dans `sw.js`** (actuellement `PREFIX + 'v33'`) ainsi que `APP_VERSION` dans `index.html` (même numéro).
 
-- Le numéro de version s'affiche en bas de l'accueil (« App v32 · … ») : c'est le moyen de vérifier qu'un appareil a bien la dernière version.
+- Le numéro de version s'affiche en bas de l'accueil (« App v33 · … ») : c'est le moyen de vérifier qu'un appareil a bien la dernière version.
 - GitHub Pages met 1 à 2 minutes à publier après le commit.
 - Depuis la v12, l'appareil prend la nouvelle version à l'ouverture de l'app avec réseau et se recharge tout seul (sur l'accueil, jamais pendant une vente).
 - Si un appareil reste sur une ancienne version : fermer complètement l'app (balayer dans les apps récentes), attendre une dizaine de minutes, la rouvrir avec réseau, puis la fermer et rouvrir encore une fois. **Ne jamais effacer les données de Chrome** pour forcer la mise à jour : les ventes de l'appareil seraient perdues.
