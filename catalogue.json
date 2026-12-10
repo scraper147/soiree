@@ -1,8 +1,8 @@
 {
   "format": "chlorophylle-caisse/catalogue",
   "formatVersion": 1,
-  "version": 11,
-  "date": "2026-10-30",
+  "version": 12,
+  "date": "2026-12-10",
   "soiree": "Alice 2026",
   "entrees": [
     {
@@ -205,11 +205,19 @@
       "ordre": 3,
       "produits": [
         {
+          "id": "vins-1",
+          "libelle": "Vin chaud",
+          "format": "verre",
+          "cases": 2,
+          "ordre": 1,
+          "actif": true
+        },
+        {
           "id": "vin-rouge",
           "libelle": "Vin rouge",
           "format": "verre",
           "cases": 2,
-          "ordre": 1,
+          "ordre": 2,
           "actif": true
         },
         {
@@ -217,7 +225,7 @@
           "libelle": "Vin blanc",
           "format": "verre",
           "cases": 2,
-          "ordre": 2,
+          "ordre": 3,
           "actif": true
         },
         {
@@ -225,7 +233,7 @@
           "libelle": "Vin rosé",
           "format": "verre",
           "cases": 2,
-          "ordre": 3,
+          "ordre": 4,
           "actif": true
         },
         {
@@ -233,7 +241,7 @@
           "libelle": "Vin rouge",
           "format": "bouteille",
           "cases": 8,
-          "ordre": 4,
+          "ordre": 5,
           "actif": true
         },
         {
@@ -241,7 +249,7 @@
           "libelle": "Vin blanc",
           "format": "bouteille",
           "cases": 8,
-          "ordre": 5,
+          "ordre": 6,
           "actif": true
         },
         {
@@ -249,7 +257,7 @@
           "libelle": "Vin rosé",
           "format": "bouteille",
           "cases": 8,
-          "ordre": 6,
+          "ordre": 7,
           "actif": true
         }
       ],
@@ -495,5 +503,10 @@
       ],
       "actif": true
     }
-  ]
+  ],
+  "parametres": {
+    "raccourciArticle": {
+      "actif": false
+    }
+  }
 }
