@@ -1,7 +1,7 @@
 {
   "format": "chlorophylle-caisse/catalogue",
   "formatVersion": 1,
-  "version": 13,
+  "version": 14,
   "date": "2026-12-10",
   "soiree": "Alice 2026",
   "entrees": [
@@ -258,6 +258,14 @@
           "format": "bouteille",
           "cases": 8,
           "ordre": 7,
+          "actif": true
+        },
+        {
+          "id": "vins-2",
+          "libelle": "Ticket sapin",
+          "format": "verre",
+          "cases": 0,
+          "ordre": 8,
           "actif": true
         }
       ],
